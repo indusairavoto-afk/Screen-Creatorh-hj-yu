@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import ReactDOM from "react-dom";
 import {
   AlertTriangle, Check, Cloud, Crosshair, Crown, Download,
   Image as ImageIcon, Languages, Loader2, Lock, Palette, RotateCcw, ScanSearch, Smile, Sparkles, Type, Trash2, ZoomIn,
@@ -380,14 +381,28 @@ const STICKER_GRID = [
   { label: "Nature", items: ["🌙", "☀️", "❄️", "🌊", "🌿", "🦋", "🍎", "☕"] },
 ];
 
-// ── Mini slide preview used in theme hover tooltips ─────────────────────────
-function ThemeMiniPreview({ t, label }: { t: Theme; label: string }) {
-  return (
+// ── Portal-based floating preview card ───────────────────────────────────────
+// Renders at document.body so the panel's overflow:auto never clips it.
+
+interface FloatingRect { top: number; left: number; width: number; }
+
+function ThemeFloatingCard({ t, label, anchor }: { t: Theme; label: string; anchor: FloatingRect }) {
+  const W = 176;
+  const left = Math.max(8, Math.min(anchor.left + anchor.width / 2 - W / 2, window.innerWidth - W - 8));
+  const top = anchor.top - 8; // will be transformed upward
+  return ReactDOM.createPortal(
     <div
-      className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-50 w-44 -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
-      style={{ background: t.bg }}
+      className="pointer-events-none overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10"
+      style={{
+        position: "fixed",
+        zIndex: 9999,
+        width: W,
+        left,
+        top,
+        transform: "translateY(-100%)",
+        background: t.bg,
+      }}
     >
-      {/* Slide body */}
       <div className="flex flex-col items-center px-3 pb-4 pt-3">
         <div
           className="mb-2 rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-widest"
@@ -398,33 +413,41 @@ function ThemeMiniPreview({ t, label }: { t: Theme; label: string }) {
         <div className="text-center text-[11px] font-black leading-tight" style={{ color: t.fg }}>
           Your headline<br />goes here.
         </div>
-        {/* Fake device */}
         <div
           className="mt-2.5 flex h-14 w-8 items-center justify-center overflow-hidden rounded-xl border-2"
           style={{ borderColor: t.accent + "60", background: t.bgAlt }}
         >
           <div className="h-1 w-4 rounded-full" style={{ background: t.fgAlt + "50" }} />
         </div>
-        {/* Accent bar */}
         <div className="mt-2.5 h-1 w-14 rounded-full" style={{ background: t.accent }} />
       </div>
-      {/* Footer name */}
       <div
         className="flex items-center justify-center py-1.5 text-[9px] font-bold"
         style={{ background: t.accent, color: t.bg }}
       >
         {label}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
-// ── Quick-start combo hover preview ─────────────────────────────────────────
-function ComboMiniPreview({ t, combo }: { t: Theme; combo: { name: string; description: string; emoji: string } }) {
-  return (
+function ComboFloatingCard({ t, combo, anchor }: { t: Theme; combo: { name: string; description: string; emoji: string }; anchor: FloatingRect }) {
+  const W = 176;
+  const left = Math.max(8, Math.min(anchor.left + anchor.width / 2 - W / 2, window.innerWidth - W - 8));
+  const top = anchor.top - 8;
+  return ReactDOM.createPortal(
     <div
-      className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-50 w-44 -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
-      style={{ background: t.bg }}
+      className="pointer-events-none overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10"
+      style={{
+        position: "fixed",
+        zIndex: 9999,
+        width: W,
+        left,
+        top,
+        transform: "translateY(-100%)",
+        background: t.bg,
+      }}
     >
       <div className="flex flex-col items-center px-3 pb-3 pt-3">
         <span className="text-2xl">{combo.emoji}</span>
@@ -433,7 +456,8 @@ function ComboMiniPreview({ t, combo }: { t: Theme; combo: { name: string; descr
         <div className="mt-2 h-1 w-12 rounded-full" style={{ background: t.accent }} />
       </div>
       <div className="h-6 w-full" style={{ background: `linear-gradient(120deg, ${t.bg} 0%, ${t.bg} 40%, ${t.accent} 40%, ${t.accent} 70%, ${t.bgAlt} 70%)` }} />
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -450,8 +474,17 @@ function StylePanel({
   activePattern: string;
   activeIntensity: number;
 }) {
-  const [hoveredTheme, setHoveredTheme] = React.useState<ThemeId | null>(null);
-  const [hoveredCombo, setHoveredCombo] = React.useState<string | null>(null);
+  const [hoveredTheme, setHoveredTheme] = React.useState<{ id: ThemeId; rect: FloatingRect } | null>(null);
+  const [hoveredCombo, setHoveredCombo] = React.useState<{ name: string; rect: FloatingRect } | null>(null);
+
+  function enterTheme(id: ThemeId, el: HTMLElement) {
+    const r = el.getBoundingClientRect();
+    setHoveredTheme({ id, rect: { top: r.top, left: r.left, width: r.width } });
+  }
+  function enterCombo(name: string, el: HTMLElement) {
+    const r = el.getBoundingClientRect();
+    setHoveredCombo({ name, rect: { top: r.top, left: r.left, width: r.width } });
+  }
 
   return (
     <div className="space-y-4 p-4">
@@ -465,17 +498,17 @@ function StylePanel({
             const t = THEMES[combo.themeId];
             const isActive = themeId === combo.themeId && activePattern === combo.pattern && activeIntensity === combo.patternIntensity;
             return (
-              <div key={combo.name} className="relative shrink-0">
-                {hoveredCombo === combo.name && (
-                  <ComboMiniPreview t={t} combo={combo} />
+              <React.Fragment key={combo.name}>
+                {hoveredCombo?.name === combo.name && (
+                  <ComboFloatingCard t={t} combo={combo} anchor={hoveredCombo.rect} />
                 )}
                 <button
                   type="button"
                   title={combo.description}
-                  onMouseEnter={() => setHoveredCombo(combo.name)}
+                  onMouseEnter={(e) => enterCombo(combo.name, e.currentTarget)}
                   onMouseLeave={() => setHoveredCombo(null)}
                   onClick={() => { setThemeId(combo.themeId); onSlideChange({ pattern: combo.pattern as PatternId, patternIntensity: combo.patternIntensity }); }}
-                  className="flex w-[68px] flex-col overflow-hidden rounded-xl transition-all"
+                  className="flex w-[68px] shrink-0 flex-col overflow-hidden rounded-xl transition-all"
                   style={{ boxShadow: isActive ? `0 0 0 2px ${t.accent}, 0 0 0 4px ${t.accent}28` : "0 0 0 1px hsl(var(--border))" }}
                 >
                   <span className="block h-8 w-full" style={{ background: `linear-gradient(120deg, ${t.bg} 0%,${t.bg} 42%,${t.accent} 42%,${t.accent} 68%,${t.bgAlt} 68%)` }} />
@@ -484,7 +517,7 @@ function StylePanel({
                     <span className="truncate text-[9px] font-semibold" style={{ color: isActive ? t.accent : "hsl(var(--foreground))" }}>{combo.name}</span>
                   </span>
                 </button>
-              </div>
+              </React.Fragment>
             );
           })}
         </div>
@@ -498,13 +531,13 @@ function StylePanel({
             const active = themeId === t.id;
             const locked = !isPro && !isThemeFree(t.id);
             return (
-              <div key={t.id} className="relative">
-                {hoveredTheme === t.id && !locked && (
-                  <ThemeMiniPreview t={t} label={t.name} />
+              <React.Fragment key={t.id}>
+                {hoveredTheme?.id === t.id && !locked && (
+                  <ThemeFloatingCard t={t} label={t.name} anchor={hoveredTheme.rect} />
                 )}
                 <button
                   type="button"
-                  onMouseEnter={() => setHoveredTheme(t.id)}
+                  onMouseEnter={(e) => !locked && enterTheme(t.id, e.currentTarget)}
                   onMouseLeave={() => setHoveredTheme(null)}
                   onClick={() => {
                     if (locked) { showUpgrade("Premium themes"); return; }
@@ -525,7 +558,7 @@ function StylePanel({
                     </span>
                   )}
                 </button>
-              </div>
+              </React.Fragment>
             );
           })}
         </div>
