@@ -380,6 +380,170 @@ const STICKER_GRID = [
   { label: "Nature", items: ["🌙", "☀️", "❄️", "🌊", "🌿", "🦋", "🍎", "☕"] },
 ];
 
+// ── Mini slide preview used in theme hover tooltips ─────────────────────────
+function ThemeMiniPreview({ t, label }: { t: Theme; label: string }) {
+  return (
+    <div
+      className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-50 w-44 -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+      style={{ background: t.bg }}
+    >
+      {/* Slide body */}
+      <div className="flex flex-col items-center px-3 pb-4 pt-3">
+        <div
+          className="mb-2 rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-widest"
+          style={{ background: t.accent + "30", color: t.accent }}
+        >
+          FEATURE
+        </div>
+        <div className="text-center text-[11px] font-black leading-tight" style={{ color: t.fg }}>
+          Your headline<br />goes here.
+        </div>
+        {/* Fake device */}
+        <div
+          className="mt-2.5 flex h-14 w-8 items-center justify-center overflow-hidden rounded-xl border-2"
+          style={{ borderColor: t.accent + "60", background: t.bgAlt }}
+        >
+          <div className="h-1 w-4 rounded-full" style={{ background: t.fgAlt + "50" }} />
+        </div>
+        {/* Accent bar */}
+        <div className="mt-2.5 h-1 w-14 rounded-full" style={{ background: t.accent }} />
+      </div>
+      {/* Footer name */}
+      <div
+        className="flex items-center justify-center py-1.5 text-[9px] font-bold"
+        style={{ background: t.accent, color: t.bg }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+}
+
+// ── Quick-start combo hover preview ─────────────────────────────────────────
+function ComboMiniPreview({ t, combo }: { t: Theme; combo: { name: string; description: string; emoji: string } }) {
+  return (
+    <div
+      className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-50 w-44 -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+      style={{ background: t.bg }}
+    >
+      <div className="flex flex-col items-center px-3 pb-3 pt-3">
+        <span className="text-2xl">{combo.emoji}</span>
+        <div className="mt-1 text-center text-[11px] font-black" style={{ color: t.fg }}>{combo.name}</div>
+        <div className="mt-1 text-center text-[9px]" style={{ color: t.muted }}>{combo.description}</div>
+        <div className="mt-2 h-1 w-12 rounded-full" style={{ background: t.accent }} />
+      </div>
+      <div className="h-6 w-full" style={{ background: `linear-gradient(120deg, ${t.bg} 0%, ${t.bg} 40%, ${t.accent} 40%, ${t.accent} 70%, ${t.bgAlt} 70%)` }} />
+    </div>
+  );
+}
+
+// ── Style panel: Quick start + Theme picker with live hover previews ──────────
+function StylePanel({
+  slide, themeId, setThemeId, onSlideChange, isPro, showUpgrade, activePattern, activeIntensity,
+}: {
+  slide: Slide;
+  themeId: ThemeId;
+  setThemeId: (v: ThemeId) => void;
+  onSlideChange: (patch: Partial<Slide>) => void;
+  isPro: boolean;
+  showUpgrade: (f: string) => void;
+  activePattern: string;
+  activeIntensity: number;
+}) {
+  const [hoveredTheme, setHoveredTheme] = React.useState<ThemeId | null>(null);
+  const [hoveredCombo, setHoveredCombo] = React.useState<string | null>(null);
+
+  return (
+    <div className="space-y-4 p-4">
+      <PanelTitle>Style</PanelTitle>
+
+      {/* Quick combos */}
+      <div>
+        <FieldLabel>Quick start</FieldLabel>
+        <div className="flex gap-2 overflow-x-auto pb-1 pt-1" style={{ scrollbarWidth: "none" } as React.CSSProperties}>
+          {COMBINATIONS.map((combo) => {
+            const t = THEMES[combo.themeId];
+            const isActive = themeId === combo.themeId && activePattern === combo.pattern && activeIntensity === combo.patternIntensity;
+            return (
+              <div key={combo.name} className="relative shrink-0">
+                {hoveredCombo === combo.name && (
+                  <ComboMiniPreview t={t} combo={combo} />
+                )}
+                <button
+                  type="button"
+                  title={combo.description}
+                  onMouseEnter={() => setHoveredCombo(combo.name)}
+                  onMouseLeave={() => setHoveredCombo(null)}
+                  onClick={() => { setThemeId(combo.themeId); onSlideChange({ pattern: combo.pattern as PatternId, patternIntensity: combo.patternIntensity }); }}
+                  className="flex w-[68px] flex-col overflow-hidden rounded-xl transition-all"
+                  style={{ boxShadow: isActive ? `0 0 0 2px ${t.accent}, 0 0 0 4px ${t.accent}28` : "0 0 0 1px hsl(var(--border))" }}
+                >
+                  <span className="block h-8 w-full" style={{ background: `linear-gradient(120deg, ${t.bg} 0%,${t.bg} 42%,${t.accent} 42%,${t.accent} 68%,${t.bgAlt} 68%)` }} />
+                  <span className="flex items-center gap-1 px-1.5 py-1" style={{ backgroundColor: isActive ? t.accent + "18" : "hsl(var(--card))" }}>
+                    <span className="text-[10px]">{combo.emoji}</span>
+                    <span className="truncate text-[9px] font-semibold" style={{ color: isActive ? t.accent : "hsl(var(--foreground))" }}>{combo.name}</span>
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Theme swatches */}
+      <div>
+        <FieldLabel>Theme</FieldLabel>
+        <div className="grid grid-cols-5 gap-1.5 pt-1">
+          {(Object.values(THEMES) as Theme[]).map((t) => {
+            const active = themeId === t.id;
+            const locked = !isPro && !isThemeFree(t.id);
+            return (
+              <div key={t.id} className="relative">
+                {hoveredTheme === t.id && !locked && (
+                  <ThemeMiniPreview t={t} label={t.name} />
+                )}
+                <button
+                  type="button"
+                  onMouseEnter={() => setHoveredTheme(t.id)}
+                  onMouseLeave={() => setHoveredTheme(null)}
+                  onClick={() => {
+                    if (locked) { showUpgrade("Premium themes"); return; }
+                    setThemeId(t.id);
+                  }}
+                  title={locked ? `${t.name} — Pro` : t.name}
+                  className="relative flex w-full flex-col overflow-hidden rounded-lg transition-all"
+                  style={{ boxShadow: active ? `0 0 0 2px ${t.accent}, 0 0 0 4px ${t.accent}28` : "0 0 0 1px hsl(var(--border))" }}
+                >
+                  <span className="block h-7 w-full" style={{ background: `linear-gradient(135deg, ${t.bg} 50%, ${t.accent} 50%)`, opacity: locked ? 0.45 : 1 }} />
+                  <span className="block truncate px-0.5 pb-1 pt-0.5 text-center text-[8px] font-semibold leading-none"
+                    style={{ backgroundColor: active ? t.accent + "18" : "hsl(var(--card))", color: active ? t.accent : "hsl(var(--muted-foreground))" }}>
+                    {t.name}
+                  </span>
+                  {locked && (
+                    <span className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/60">
+                      <Lock className="h-2 w-2 text-white/90" />
+                    </span>
+                  )}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        {!isPro && (
+          <button
+            type="button"
+            onClick={() => showUpgrade("Premium themes")}
+            className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-violet-500/30 bg-violet-500/10 py-1.5 text-[10px] font-semibold text-violet-400 transition-all hover:bg-violet-500/20"
+          >
+            <Crown className="h-2.5 w-2.5" />
+            Unlock 8 premium themes with Pro
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Panel({
   which, slide, locale, theme, themeId, setThemeId, onSlideChange,
   calloutMode, setCalloutMode, selectedCalloutId, onSelectCallout, onDeleteCallout, onUpdateCallout,
@@ -430,81 +594,20 @@ function Panel({
 
       {/* ── Style panel ──────────────────────────────── */}
       {which === "style" && (
-        <div className="space-y-4 p-4">
-          <PanelTitle>Style</PanelTitle>
-
-          {/* Quick combos */}
-          <div>
-            <FieldLabel>Quick start</FieldLabel>
-            <div className="flex gap-2 overflow-x-auto pb-1 pt-1" style={{ scrollbarWidth: "none" } as React.CSSProperties}>
-              {COMBINATIONS.map((combo) => {
-                const t = THEMES[combo.themeId];
-                const isActive = themeId === combo.themeId && activePattern === combo.pattern && activeIntensity === combo.patternIntensity;
-                return (
-                  <button
-                    key={combo.name}
-                    type="button"
-                    title={combo.description}
-                    onClick={() => { setThemeId(combo.themeId); onSlideChange({ pattern: combo.pattern as PatternId, patternIntensity: combo.patternIntensity }); }}
-                    className="flex w-[68px] shrink-0 flex-col overflow-hidden rounded-xl transition-all"
-                    style={{ boxShadow: isActive ? `0 0 0 2px ${t.accent}, 0 0 0 4px ${t.accent}28` : "0 0 0 1px hsl(var(--border))" }}
-                  >
-                    <span className="block h-8 w-full" style={{ background: `linear-gradient(120deg, ${t.bg} 0%,${t.bg} 42%,${t.accent} 42%,${t.accent} 68%,${t.bgAlt} 68%)` }} />
-                    <span className="flex items-center gap-1 px-1.5 py-1" style={{ backgroundColor: isActive ? t.accent + "18" : "hsl(var(--card))" }}>
-                      <span className="text-[10px]">{combo.emoji}</span>
-                      <span className="truncate text-[9px] font-semibold" style={{ color: isActive ? t.accent : "hsl(var(--foreground))" }}>{combo.name}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Theme swatches */}
-          <div>
-            <FieldLabel>Theme</FieldLabel>
-            <div className="grid grid-cols-5 gap-1.5 pt-1">
-              {(Object.values(THEMES) as Theme[]).map((t) => {
-                const active = themeId === t.id;
-                const locked = !isPro && !isThemeFree(t.id);
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => {
-                      if (locked) { showUpgrade("Premium themes"); return; }
-                      setThemeId(t.id);
-                    }}
-                    title={locked ? `${t.name} — Pro` : t.name}
-                    className="relative flex flex-col overflow-hidden rounded-lg transition-all"
-                    style={{ boxShadow: active ? `0 0 0 2px ${t.accent}, 0 0 0 4px ${t.accent}28` : "0 0 0 1px hsl(var(--border))" }}
-                  >
-                    <span className="block h-7 w-full" style={{ background: `linear-gradient(135deg, ${t.bg} 50%, ${t.accent} 50%)`, opacity: locked ? 0.45 : 1 }} />
-                    <span className="block truncate px-0.5 pb-1 pt-0.5 text-center text-[8px] font-semibold leading-none"
-                      style={{ backgroundColor: active ? t.accent + "18" : "hsl(var(--card))", color: active ? t.accent : "hsl(var(--muted-foreground))" }}>
-                      {t.name}
-                    </span>
-                    {locked && (
-                      <span className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/60">
-                        <Lock className="h-2 w-2 text-white/90" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            {!isPro && (
-              <button
-                type="button"
-                onClick={() => showUpgrade("Premium themes")}
-                className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-violet-500/30 bg-violet-500/10 py-1.5 text-[10px] font-semibold text-violet-400 transition-all hover:bg-violet-500/20"
-              >
-                <Crown className="h-2.5 w-2.5" />
-                Unlock 8 premium themes with Pro
-              </button>
-            )}
-          </div>
-
+        <StylePanel
+          slide={slide}
+          themeId={themeId}
+          setThemeId={setThemeId}
+          onSlideChange={onSlideChange}
+          isPro={isPro}
+          showUpgrade={showUpgrade}
+          activePattern={activePattern}
+          activeIntensity={activeIntensity}
+        />
+      )}
+      {/* ── Style panel continued (pattern / invert / gradient / font) ── */}
+      {which === "style" && (
+        <div className="space-y-4 px-4 pb-4">
           {/* Pattern */}
           <div>
             <FieldLabel>Pattern</FieldLabel>
@@ -578,54 +681,38 @@ function Panel({
 
             {slide.gradient && (
               <div className="mt-2 space-y-3">
-                {/* Live preview */}
                 <div
                   className="h-10 w-full rounded-xl border border-border/40"
                   style={{ background: `linear-gradient(${slide.gradient.angle}deg, ${slide.gradient.color1} 0%, ${slide.gradient.color2} 100%)` }}
                 />
-
-                {/* Color pickers */}
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <p className="text-[10px] text-muted-foreground">Color 1</p>
                     <label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2 transition-all hover:bg-muted/60">
-                      <input
-                        type="color"
-                        value={slide.gradient.color1}
+                      <input type="color" value={slide.gradient.color1}
                         onChange={(e) => onSlideChange({ gradient: { ...slide.gradient!, color1: e.target.value } })}
-                        className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
-                      />
+                        className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" />
                       <span className="font-mono text-[10px] uppercase">{slide.gradient.color1}</span>
                     </label>
                   </div>
                   <div className="space-y-1">
                     <p className="text-[10px] text-muted-foreground">Color 2</p>
                     <label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2 transition-all hover:bg-muted/60">
-                      <input
-                        type="color"
-                        value={slide.gradient.color2}
+                      <input type="color" value={slide.gradient.color2}
                         onChange={(e) => onSlideChange({ gradient: { ...slide.gradient!, color2: e.target.value } })}
-                        className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
-                      />
+                        className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0" />
                       <span className="font-mono text-[10px] uppercase">{slide.gradient.color2}</span>
                     </label>
                   </div>
                 </div>
-
-                {/* Angle */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <p className="text-[10px] text-muted-foreground">Angle</p>
                     <span className="tabular-nums text-[10px] font-semibold">{slide.gradient.angle}°</span>
                   </div>
-                  <input
-                    type="range" min={0} max={360} step={1}
-                    value={slide.gradient.angle}
+                  <input type="range" min={0} max={360} step={1} value={slide.gradient.angle}
                     onChange={(e) => onSlideChange({ gradient: { ...slide.gradient!, angle: Number(e.target.value) } })}
-                    className="w-full"
-                    style={{ accentColor: theme.accent }}
-                  />
-                  {/* Preset angle buttons */}
+                    className="w-full" style={{ accentColor: theme.accent }} />
                   <div className="grid grid-cols-6 gap-1">
                     {[0, 45, 90, 135, 180, 225].map((a) => {
                       const active = slide.gradient!.angle === a;
@@ -642,8 +729,6 @@ function Panel({
                     })}
                   </div>
                 </div>
-
-                {/* Quick presets */}
                 <div>
                   <p className="mb-1.5 text-[10px] text-muted-foreground">Presets</p>
                   <div className="grid grid-cols-4 gap-1.5">
@@ -657,13 +742,9 @@ function Panel({
                       { c1: "#43cea2", c2: "#185a9d", a: 160, label: "Ocean" },
                       { c1: "#1a1a2e", c2: "#16213e", a: 180, label: "Midnight" },
                     ].map(({ c1, c2, a, label }) => (
-                      <button
-                        key={label}
-                        type="button"
-                        title={label}
+                      <button key={label} type="button" title={label}
                         onClick={() => onSlideChange({ gradient: { color1: c1, color2: c2, angle: a } })}
-                        className="flex flex-col overflow-hidden rounded-lg border border-border/40 transition-all hover:scale-105"
-                      >
+                        className="flex flex-col overflow-hidden rounded-lg border border-border/40 transition-all hover:scale-105">
                         <span className="block h-7 w-full" style={{ background: `linear-gradient(${a}deg, ${c1}, ${c2})` }} />
                         <span className="block truncate px-0.5 pb-1 pt-0.5 text-center text-[8px] font-semibold text-muted-foreground">{label}</span>
                       </button>
@@ -674,7 +755,7 @@ function Panel({
             )}
           </div>
 
-          {/* Font family - categorized */}
+          {/* Font family */}
           <div className="space-y-3">
             <FieldLabel>Font</FieldLabel>
             {(["modern", "display", "multilingual"] as const).map((cat) => {
@@ -687,8 +768,7 @@ function Panel({
                     {fonts.map((f) => {
                       const active = (fontFamily || "Inter") === f.css;
                       return (
-                        <button key={f.id} type="button"
-                          onClick={() => onFontChange(f.css)}
+                        <button key={f.id} type="button" onClick={() => onFontChange(f.css)}
                           className="truncate rounded-lg border px-2 py-1.5 text-left text-[11px] font-semibold transition-all"
                           style={{
                             fontFamily: f.css,
