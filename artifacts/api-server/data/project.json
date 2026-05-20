@@ -1,5 +1,5 @@
 {
-  "appName": "Poster Maker",
+  "appName": "Text on Photo Editor",
   "themeId": "clean-light",
   "locales": [
     "en",
@@ -13,435 +13,215 @@
   "slidesByDevice": {
     "iphone": [
       {
-        "id": "s_mpdkxvlr_0",
+        "id": "s_mpdkvj1w_i",
         "layout": "hero",
         "label": {
-          "en": "POSTER EDITOR"
+          "en": "TEXT PHOTO EDITOR"
         },
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into\nbold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_i",
-            "text": "ADD TEXT",
-            "fontSize": 63,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 787.2594059405948,
-            "y": 805.0237623762368,
-            "width": 554,
-            "height": 201,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_j",
-            "text": "PHOTO LAYERS",
-            "fontSize": 63,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": -2.150495049504652,
-            "y": 2460.108910891092,
-            "width": 554,
-            "height": 201,
-            "zIndex": 25
-          }
-        ],
-        "transforms": {
-          "caption": {
-            "x": 0,
-            "y": 298.2318881118881,
-            "width": 1108.8,
-            "height": 803.0400000000001,
-            "rotation": 0,
-            "zIndex": 4
-          }
-        }
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_1",
+        "id": "s_mpdkvj1w_j",
         "layout": "device-bottom",
         "label": {
-          "en": "FEATURE 01",
-          "ko": "기능 01",
-          "es": "FUNCIÓN 01"
+          "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Your headline\nlives here.",
-          "ko": "헤드라인이\n여기에 들어갑니다.",
-          "es": "Tu titular\nva aquí."
+          "en": "Add stylish text\nin seconds"
         },
-        "screenshot": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_2",
+        "id": "s_mpdkvj1w_k",
         "layout": "two-devices",
         "label": {
-          "en": "FEATURE 02",
-          "ko": "기능 02",
-          "es": "FUNCIÓN 02"
+          "en": "FEATURE 02"
         },
         "headline": {
-          "en": "Show two\nscreens at once.",
-          "ko": "두 개의\n화면을 한 번에 보여주세요.",
-          "es": "Muestra dos\npantallas a la vez."
+          "en": "Layer images and\ngraphics with ease"
         },
-        "screenshot": "",
-        "screenshotSecondary": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
+        "screenshotSecondary": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_3",
+        "id": "s_mpdkvj1w_l",
         "layout": "device-top",
         "label": {
-          "en": "FEATURE 03",
-          "ko": "기능 03",
-          "es": "FUNCIÓN 03"
+          "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Flip the contrast\nfor visual rhythm.",
-          "ko": "시각적 리듬을 위해\n대비를 전환하세요.",
-          "es": "Invierte el contraste\npara dar ritmo visual."
+          "en": "Customize fonts,\nfill and stroke"
         },
-        "screenshot": "",
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
       },
       {
-        "id": "s_mpdkxvls_4",
+        "id": "s_mpdkvj1w_m",
         "layout": "no-device",
         "label": {
-          "en": "MORE",
-          "ko": "더 보기",
-          "es": "MÁS"
+          "en": "AND MORE"
         },
         "headline": {
-          "en": "And so\nmuch more.",
-          "ko": "그리고 더\n많은 기능까지.",
-          "es": "Y mucho\nmás."
+          "en": "Discover everything\nyour app can do."
         },
         "screenshot": ""
       }
     ],
     "android": [
       {
-        "id": "s_mpdkxvls_5",
+        "id": "s_mpdkvj21_t",
         "layout": "hero",
         "label": {
-          "en": "POSTER EDITOR"
+          "en": "TEXT PHOTO EDITOR"
         },
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into\nbold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_k",
-            "text": "ADD TEXT",
-            "fontSize": 42,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 54,
-            "y": 1037,
-            "width": 454,
-            "height": 134,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_l",
-            "text": "PHOTO LAYERS",
-            "fontSize": 42,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 54,
-            "y": 1210,
-            "width": 454,
-            "height": 134,
-            "zIndex": 25
-          }
-        ]
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_6",
+        "id": "s_mpdkvj21_u",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Your headline\nlives here."
+          "en": "Add stylish text\nin seconds"
         },
-        "screenshot": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_7",
+        "id": "s_mpdkvj21_v",
         "layout": "two-devices",
         "label": {
           "en": "FEATURE 02"
         },
         "headline": {
-          "en": "Show two\nscreens at once."
+          "en": "Layer images and\ngraphics with ease"
         },
-        "screenshot": "",
-        "screenshotSecondary": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
+        "screenshotSecondary": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_8",
+        "id": "s_mpdkvj21_w",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Flip the contrast\nfor visual rhythm."
+          "en": "Customize fonts,\nfill and stroke"
         },
-        "screenshot": "",
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
       },
       {
-        "id": "s_mpdkxvls_9",
+        "id": "s_mpdkvj21_x",
         "layout": "no-device",
         "label": {
-          "en": "MORE"
+          "en": "AND MORE"
         },
         "headline": {
-          "en": "And so\nmuch more."
+          "en": "Discover everything\nyour app can do."
         },
         "screenshot": ""
       }
     ],
     "ipad": [
       {
-        "id": "s_mpdkxvls_a",
+        "id": "s_mpdkvj1w_n",
         "layout": "hero",
         "label": {
-          "en": "POSTER EDITOR"
+          "en": "TEXT PHOTO EDITOR"
         },
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into\nbold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_m",
-            "text": "ADD TEXT",
-            "fontSize": 61,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 103,
-            "y": 1486,
-            "width": 867,
-            "height": 193,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_n",
-            "text": "PHOTO LAYERS",
-            "fontSize": 61,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 103,
-            "y": 1734,
-            "width": 867,
-            "height": 193,
-            "zIndex": 25
-          }
-        ]
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_b",
+        "id": "s_mpdkvj1w_o",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Built for\nfocus."
+          "en": "Add stylish text\nin seconds"
         },
-        "screenshot": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_c",
+        "id": "s_mpdkvj1w_p",
         "layout": "device-top",
         "label": {
-          "en": "FEATURE 02"
+          "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Always within reach."
+          "en": "Customize fonts,\nfill and stroke"
         },
-        "screenshot": "",
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
       }
     ],
     "android-7": [
       {
-        "id": "s_mpdkxvls_d",
+        "id": "s_mpdkvj21_y",
         "layout": "hero",
         "label": {
-          "en": "POSTER EDITOR"
+          "en": "TEXT PHOTO EDITOR"
         },
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into\nbold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_o",
-            "text": "ADD TEXT",
-            "fontSize": 42,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 60,
-            "y": 1037,
-            "width": 504,
-            "height": 134,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_p",
-            "text": "PHOTO LAYERS",
-            "fontSize": 42,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 60,
-            "y": 1210,
-            "width": 504,
-            "height": 134,
-            "zIndex": 25
-          }
-        ]
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_e",
+        "id": "s_mpdkvj21_z",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Wide canvas,\nbigger ideas."
+          "en": "Add stylish text\nin seconds"
         },
-        "screenshot": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       }
     ],
     "android-10": [
       {
-        "id": "s_mpdkxvls_f",
+        "id": "s_mpdkvj21_10",
         "layout": "hero",
         "label": {
-          "en": "POSTER EDITOR"
+          "en": "TEXT PHOTO EDITOR"
         },
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into\nbold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_q",
-            "text": "ADD TEXT",
-            "fontSize": 56,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 80,
-            "y": 1382,
-            "width": 672,
-            "height": 179,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_r",
-            "text": "PHOTO LAYERS",
-            "fontSize": 56,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 80,
-            "y": 1613,
-            "width": 672,
-            "height": 179,
-            "zIndex": 25
-          }
-        ]
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkxvls_g",
+        "id": "s_mpdkvj21_11",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Wide canvas,\nbigger ideas."
+          "en": "Add stylish text\nin seconds"
         },
-        "screenshot": ""
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       }
     ],
     "feature-graphic": [
       {
-        "id": "s_mpdkxvls_h",
+        "id": "s_mpdkvj1w_s",
         "layout": "feature-graphic",
-        "label": {
-          "en": "POSTER EDITOR"
-        },
+        "label": {},
         "headline": {
-          "en": "Design standout posters\nIn just a few taps"
+          "en": "Turn photos into bold visual stories"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
-        "stickers": [
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_s",
-            "text": "ADD TEXT",
-            "fontSize": 11,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 51,
-            "y": 270,
-            "width": 430,
-            "height": 35,
-            "zIndex": 25
-          },
-          {
-            "kind": "text",
-            "id": "s_mpdk2bw0_t",
-            "text": "PHOTO LAYERS",
-            "fontSize": 11,
-            "color": "#ffffff",
-            "bg": "#5B7CFA",
-            "shape": "pill",
-            "fontWeight": "700",
-            "x": 51,
-            "y": 315,
-            "width": 430,
-            "height": 35,
-            "zIndex": 25
-          }
-        ]
+        "screenshot": ""
       }
     ]
   },
