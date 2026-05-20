@@ -1,44 +1,64 @@
-# [Project name]
+# ScreenCraft — Screenshot Editor
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A drag-and-drop App Store screenshot editor that uses AI to analyze app screenshots and generate polished marketing slide decks with headlines, themes, and multi-locale translation.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/screenshot-editor run dev` — run the frontend (port 21706)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `AI_INTEGRATIONS_OPENAI_BASE_URL`, `AI_INTEGRATIONS_OPENAI_API_KEY` — provisioned via Replit AI Integrations (OpenAI)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS, shadcn/ui, Framer Motion, html-to-image, JSZip, react-rnd, dnd-kit
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
+- AI: OpenAI via Replit AI Integrations (`@workspace/integrations-openai-ai-server`)
+- Payments: Stripe + stripe-replit-sync
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/screenshot-editor/` — React/Vite frontend (screenshot editor UI)
+- `artifacts/api-server/` — Express API server (AI analyze, suggest, translate, upload, project save, Stripe)
+- `lib/integrations-openai-ai-server/` — OpenAI SDK wrapper (server-side)
+- `lib/db/src/schema/index.ts` — DB schema (sessions table for Stripe)
+- `lib/api-spec/openapi.yaml` — OpenAPI contract (source of truth)
+- `artifacts/api-server/data/` — project.json persistence + uploads directory
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- AI endpoints (analyze, suggest, translate) call OpenAI via Replit AI Integrations proxy — no user API key needed.
+- Screenshots are stored as content-addressed files (SHA-256 hash of image bytes) under `data/uploads/`.
+- Project state is persisted server-side to `data/project.json` (single-user; extend with DB for multi-user).
+- Stripe webhook handler is registered BEFORE `express.json()` to preserve raw body for signature verification.
+- The `stripe-replit-sync` package syncs Stripe subscription data into a Postgres `stripe` schema for plan checks.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Upload app screenshots and get an AI-generated 5-slide App Store screenshot deck plan (layout, headlines, theme).
+- Edit slides: drag/resize device frames, add callouts, stickers, text overlays, gradient backgrounds, patterns.
+- Translate all slide text into any language with one click.
+- Export as ZIP of individual slide images.
+- Pro plan via Stripe for advanced themes and features.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Extracted from GitHub repo: https://github.com/indusairavoto-afk/Screen-Creatorjhjg87.git
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run `pnpm --filter @workspace/api-spec run codegen` after any OpenAPI spec change.
+- Stripe routes depend on `DATABASE_URL` and Stripe integration being connected.
+- `AI_INTEGRATIONS_OPENAI_BASE_URL` / `AI_INTEGRATIONS_OPENAI_API_KEY` are auto-set by `setupReplitAIIntegrations` — do not set manually.
 
 ## Pointers
 
