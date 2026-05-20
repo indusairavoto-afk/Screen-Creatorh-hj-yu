@@ -13,153 +13,192 @@
   "slidesByDevice": {
     "iphone": [
       {
-        "id": "s_mpdkvj1w_i",
+        "id": "s_mpdl7wj6_12",
         "layout": "hero",
         "label": {
-          "en": "TEXT PHOTO EDITOR"
+          "en": "PHOTO TEXT EDITOR"
         },
         "headline": {
-          "en": "Turn photos into\nbold visual stories"
+          "en": "Design standout photo text\nin seconds"
         },
-        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
+        "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
+        "transforms": {
+          "device": {
+            "x": 203.52671328671335,
+            "y": 892.168615384615,
+            "width": 953.0584615384615,
+            "height": 2064.96,
+            "rotation": 0,
+            "zIndex": 3
+          },
+          "caption": {
+            "x": 72.1734265734266,
+            "y": 218.00811188811184,
+            "width": 1108.8,
+            "height": 803.0400000000001,
+            "rotation": 0,
+            "zIndex": 4
+          }
+        }
       },
       {
-        "id": "s_mpdkvj1w_j",
+        "id": "s_mpdl7wj6_13",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Add stylish text\nin seconds"
+          "en": "Add stylish captions\nto any image"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj1w_k",
+        "id": "s_mpdl7wj6_14",
         "layout": "two-devices",
         "label": {
           "en": "FEATURE 02"
         },
         "headline": {
-          "en": "Layer images and\ngraphics with ease"
+          "en": "Customize fonts, color\nand stroke easily"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "screenshotSecondary": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj1w_l",
+        "id": "s_mpdl7wj6_15",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Customize fonts,\nfill and stroke"
+          "en": "Layer text and photos\nwith precision"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
       },
       {
-        "id": "s_mpdkvj1w_m",
+        "id": "s_mpdl7wj6_16",
         "layout": "no-device",
         "label": {
           "en": "AND MORE"
         },
         "headline": {
-          "en": "Discover everything\nyour app can do."
+          "en": "Discover creative tools\nfor every post."
         },
         "screenshot": ""
+      },
+      {
+        "id": "s_mpdl86ir_1m",
+        "layout": "device-bottom",
+        "label": {
+          "en": "NEW"
+        },
+        "headline": {
+          "en": "Edit this\nheadline."
+        },
+        "screenshot": "",
+        "transforms": {
+          "device": {
+            "x": 183.47076923076924,
+            "y": 745.68,
+            "width": 953.0584615384615,
+            "height": 2064.96,
+            "rotation": 0,
+            "zIndex": 3
+          }
+        }
       }
     ],
     "android": [
       {
-        "id": "s_mpdkvj21_t",
+        "id": "s_mpdl7wj8_1d",
         "layout": "hero",
         "label": {
-          "en": "TEXT PHOTO EDITOR"
+          "en": "PHOTO TEXT EDITOR"
         },
         "headline": {
-          "en": "Turn photos into\nbold visual stories"
+          "en": "Design standout photo text\nin seconds"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj21_u",
+        "id": "s_mpdl7wj8_1e",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Add stylish text\nin seconds"
+          "en": "Add stylish captions\nto any image"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj21_v",
+        "id": "s_mpdl7wj8_1f",
         "layout": "two-devices",
         "label": {
           "en": "FEATURE 02"
         },
         "headline": {
-          "en": "Layer images and\ngraphics with ease"
+          "en": "Customize fonts, color\nand stroke easily"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "screenshotSecondary": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj21_w",
+        "id": "s_mpdl7wj8_1g",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Customize fonts,\nfill and stroke"
+          "en": "Layer text and photos\nwith precision"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
       },
       {
-        "id": "s_mpdkvj21_x",
+        "id": "s_mpdl7wj8_1h",
         "layout": "no-device",
         "label": {
           "en": "AND MORE"
         },
         "headline": {
-          "en": "Discover everything\nyour app can do."
+          "en": "Discover creative tools\nfor every post."
         },
         "screenshot": ""
       }
     ],
     "ipad": [
       {
-        "id": "s_mpdkvj1w_n",
+        "id": "s_mpdl7wj6_17",
         "layout": "hero",
         "label": {
-          "en": "TEXT PHOTO EDITOR"
+          "en": "PHOTO TEXT EDITOR"
         },
         "headline": {
-          "en": "Turn photos into\nbold visual stories"
+          "en": "Design standout photo text\nin seconds"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj1w_o",
+        "id": "s_mpdl7wj6_18",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Add stylish text\nin seconds"
+          "en": "Add stylish captions\nto any image"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj1w_p",
+        "id": "s_mpdl7wj6_19",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 03"
         },
         "headline": {
-          "en": "Customize fonts,\nfill and stroke"
+          "en": "Layer text and photos\nwith precision"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg",
         "inverted": true
@@ -167,59 +206,59 @@
     ],
     "android-7": [
       {
-        "id": "s_mpdkvj21_y",
+        "id": "s_mpdl7wj8_1i",
         "layout": "hero",
         "label": {
-          "en": "TEXT PHOTO EDITOR"
+          "en": "PHOTO TEXT EDITOR"
         },
         "headline": {
-          "en": "Turn photos into\nbold visual stories"
+          "en": "Design standout photo text\nin seconds"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj21_z",
+        "id": "s_mpdl7wj8_1j",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Add stylish text\nin seconds"
+          "en": "Add stylish captions\nto any image"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       }
     ],
     "android-10": [
       {
-        "id": "s_mpdkvj21_10",
+        "id": "s_mpdl7wj8_1k",
         "layout": "hero",
         "label": {
-          "en": "TEXT PHOTO EDITOR"
+          "en": "PHOTO TEXT EDITOR"
         },
         "headline": {
-          "en": "Turn photos into\nbold visual stories"
+          "en": "Design standout photo text\nin seconds"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       },
       {
-        "id": "s_mpdkvj21_11",
+        "id": "s_mpdl7wj8_1l",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
         },
         "headline": {
-          "en": "Add stylish text\nin seconds"
+          "en": "Add stylish captions\nto any image"
         },
         "screenshot": "/api/uploads/f13b4079a9d0c8f3.jpg"
       }
     ],
     "feature-graphic": [
       {
-        "id": "s_mpdkvj1w_s",
+        "id": "s_mpdl7wj6_1c",
         "layout": "feature-graphic",
         "label": {},
         "headline": {
-          "en": "Turn photos into bold visual stories"
+          "en": "Design standout photo text in seconds"
         },
         "screenshot": ""
       }

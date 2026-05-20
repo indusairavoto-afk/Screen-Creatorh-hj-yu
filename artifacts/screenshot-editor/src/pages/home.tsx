@@ -24,11 +24,14 @@ import * as React from "react";
 
 function MarqueeTrack({ items }: { items: string[] }) {
   return (
-    <div className="relative overflow-hidden py-3 border-y border-black/8">
-      <div className="flex animate-[marquee_28s_linear_infinite] whitespace-nowrap">
+    <div className="relative overflow-hidden border-y-2 border-black/10 bg-black py-4">
+      <div
+        className="flex whitespace-nowrap"
+        style={{ animation: "marquee 22s linear infinite" }}
+      >
         {[...items, ...items].map((item, i) => (
-          <span key={i} className="mx-6 inline-flex items-center gap-2 text-sm font-medium text-black/40">
-            <span className="h-1 w-1 rounded-full bg-black/20" />
+          <span key={i} className="mx-8 inline-flex items-center gap-3 text-sm font-bold text-white/80">
+            <span className="h-2 w-2 rounded-full" style={{ background: i % 3 === 0 ? "#a3e635" : i % 3 === 1 ? "#818cf8" : "#fb923c" }} />
             {item}
           </span>
         ))}
@@ -256,7 +259,10 @@ export default function HomePage() {
                   style={{ background: "linear-gradient(135deg, rgba(163,230,53,0.15), rgba(129,140,248,0.15))" }} />
                 {analyzing ? (
                   <>
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.25)" strokeWidth="3" />
+                      <path d="M12 2 a10 10 0 0 1 10 10" stroke="#a3e635" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
                     Analyzing your app…
                   </>
                 ) : (
@@ -504,10 +510,10 @@ export default function HomePage() {
             </div>
 
             {/* Undo card */}
-            <div className="relative col-span-1 overflow-hidden rounded-3xl border border-black/10 p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 md:col-span-1" style={{ background: "#60a5fa" }}>
-              <RotateCcw className="h-7 w-7 text-white mb-3" />
+            <div className="group relative col-span-1 overflow-hidden rounded-3xl border border-black/10 p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 md:col-span-1" style={{ background: "#60a5fa" }}>
+              <RotateCcw className="h-10 w-10 text-white mb-3 transition-transform duration-700 group-hover:rotate-[-360deg]" style={{ transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)" }} />
               <div className="text-3xl font-black text-white">50</div>
-              <div className="mt-0.5 text-xs font-semibold text-white/70">undo steps</div>
+              <div className="mt-0.5 text-xs font-semibold text-white/80">undo steps</div>
             </div>
           </div>
         </div>
