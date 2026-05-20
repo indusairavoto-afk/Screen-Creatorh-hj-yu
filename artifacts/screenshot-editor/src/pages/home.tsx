@@ -22,6 +22,165 @@ import {
 import { UpgradeModal } from "@/components/upgrade-modal";
 import * as React from "react";
 
+function BeforeAfterSlider() {
+  const [pos, setPos] = React.useState(50);
+  const [dragging, setDragging] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  function getPercent(clientX: number) {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return 50;
+    return Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+  }
+
+  function onPointerDown(e: React.PointerEvent) {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  }
+  function onPointerMove(e: React.PointerEvent) {
+    if (!dragging) return;
+    setPos(getPercent(e.clientX));
+  }
+  function onPointerUp() { setDragging(false); }
+
+  return (
+    <div className="mx-auto max-w-4xl px-6">
+      {/* Label row */}
+      <div className="mb-6 flex items-center justify-between text-sm font-bold">
+        <span className="flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 text-black/50">
+          <span className="h-2 w-2 rounded-full bg-black/20" /> Before — raw screenshot
+        </span>
+        <span className="flex items-center gap-2 rounded-full bg-black px-3 py-1.5 text-white">
+          <Sparkles className="h-3.5 w-3.5 text-[#a3e635]" /> After — ScreenCraft slide
+        </span>
+      </div>
+
+      {/* Slider container */}
+      <div
+        ref={containerRef}
+        className="relative h-[480px] w-full overflow-hidden rounded-3xl border border-black/10 shadow-2xl shadow-black/10 select-none"
+        style={{ cursor: dragging ? "grabbing" : "col-resize" }}
+      >
+        {/* AFTER — full width (right side) */}
+        <div className="absolute inset-0 flex items-center justify-center"
+          style={{ background: "linear-gradient(145deg, #0f0f0f 0%, #1a1a2e 40%, #0d1b4b 100%)" }}>
+          {/* Grid overlay */}
+          <div className="absolute inset-0 opacity-10"
+            style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          {/* Glow blobs */}
+          <div className="absolute left-1/4 top-1/4 h-64 w-64 rounded-full opacity-30 blur-[80px]" style={{ background: "#818cf8" }} />
+          <div className="absolute right-1/4 bottom-1/4 h-48 w-48 rounded-full opacity-20 blur-[60px]" style={{ background: "#a3e635" }} />
+
+          <div className="relative flex flex-col items-center text-center px-8">
+            {/* Eyebrow label */}
+            <div className="mb-3 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white/60 backdrop-blur">
+              MEET YOUR APP
+            </div>
+            {/* Headline */}
+            <h3 className="text-3xl font-black leading-tight text-white md:text-4xl">
+              Track habits.<br />
+              <span style={{ background: "linear-gradient(135deg,#a3e635,#34d399)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                Build streaks.
+              </span>
+            </h3>
+            {/* Device mockup */}
+            <div className="relative mt-6 h-[200px] w-[100px]">
+              <div className="absolute inset-0 rounded-[22px] border-[5px] border-white/20 overflow-hidden shadow-2xl">
+                <div className="h-full w-full" style={{ background: "linear-gradient(160deg,#818cf8,#c084fc)" }}>
+                  <div className="flex h-full flex-col items-center justify-center gap-2 px-3">
+                    <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center">
+                      <CheckCircle className="h-4 w-4 text-white" />
+                    </div>
+                    <div className="h-1.5 w-14 rounded-full bg-white/30" />
+                    <div className="h-1.5 w-10 rounded-full bg-white/20" />
+                  </div>
+                </div>
+              </div>
+              {/* Floating badge */}
+              <div className="absolute -right-10 top-4 rounded-xl bg-[#a3e635] px-2.5 py-1.5 shadow-lg">
+                <div className="text-[9px] font-black text-black">🔥 42 day streak</div>
+              </div>
+            </div>
+            {/* Stars */}
+            <div className="mt-5 flex items-center gap-1">
+              {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-[#a3e635] text-[#a3e635]" />)}
+              <span className="ml-2 text-xs font-bold text-white/50">4.9 · 12k reviews</span>
+            </div>
+          </div>
+
+          {/* AFTER label */}
+          <div className="absolute bottom-4 right-4 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold text-white/60 backdrop-blur">
+            ScreenCraft ✦
+          </div>
+        </div>
+
+        {/* BEFORE — clipped to left of handle */}
+        <div
+          className="absolute inset-0 flex items-center justify-center overflow-hidden"
+          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+        >
+          <div className="absolute inset-0 bg-[#e8e6e1] flex items-center justify-center">
+            {/* Messy "no design" look */}
+            <div className="flex flex-col items-center gap-4 px-12">
+              <div className="text-[10px] font-mono text-black/30 self-start">screenshot_final_v3_USE_THIS.png</div>
+              {/* Raw screenshot sim */}
+              <div className="relative h-[220px] w-[110px] rounded-[18px] overflow-hidden border border-black/10 bg-white shadow-sm">
+                <div className="absolute inset-0 bg-[#f0f0f0] flex flex-col">
+                  <div className="h-6 bg-black/5 flex items-center px-2 gap-1">
+                    <div className="h-2 w-10 rounded-full bg-black/20" />
+                  </div>
+                  <div className="flex-1 p-2 space-y-1.5">
+                    {[80, 60, 70, 50, 65].map((w, i) => (
+                      <div key={i} className="flex items-center gap-1.5">
+                        <div className="h-3 w-3 rounded-sm bg-black/10 shrink-0" />
+                        <div className="h-2 rounded-full bg-black/10" style={{ width: `${w}%` }} />
+                      </div>
+                    ))}
+                    <div className="mt-2 h-16 w-full rounded-lg bg-black/5" />
+                  </div>
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xs font-bold text-black/40">Plain screenshot</div>
+                <div className="mt-0.5 text-[10px] text-black/25">No design. No headline. No conversion.</div>
+              </div>
+            </div>
+
+            {/* BEFORE label */}
+            <div className="absolute bottom-4 left-4 rounded-full bg-black/10 px-3 py-1 text-[10px] font-bold text-black/40">
+              Before
+            </div>
+          </div>
+        </div>
+
+        {/* Drag handle */}
+        <div
+          className="absolute inset-y-0 z-20 flex items-center"
+          style={{ left: `calc(${pos}% - 1px)` }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+        >
+          {/* Line */}
+          <div className="h-full w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]" />
+          {/* Handle pill */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex h-10 w-10 cursor-grab items-center justify-center rounded-full bg-white shadow-xl ring-2 ring-black/10 active:cursor-grabbing"
+            style={{ filter: "drop-shadow(0 0 8px rgba(163,230,53,0.5))" }}
+          >
+            <svg viewBox="0 0 20 20" className="h-5 w-5 fill-black/40">
+              <path d="M7 4l-3 3 3 3M13 4l3 3-3 3M7 10l-3 3 3 3M13 10l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" className="text-black/50" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Hint */}
+      <p className="mt-4 text-center text-xs text-black/30">← drag to compare →</p>
+    </div>
+  );
+}
+
 function MarqueeTrack({ items }: { items: string[] }) {
   return (
     <div className="relative overflow-hidden border-y-2 border-black/10 bg-black py-4">
@@ -411,6 +570,28 @@ export default function HomePage() {
       <div className="mt-16">
         <MarqueeTrack items={marqueeItems} />
       </div>
+
+      {/* Before / After */}
+      <section className="py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 flex flex-col items-center text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-black/50">
+              <Sparkles className="h-3.5 w-3.5 text-[#a3e635]" /> See the difference
+            </div>
+            <h2 className="text-4xl font-black tracking-tight md:text-5xl">
+              From dull screenshot
+              <br />
+              <span style={{ background: "linear-gradient(135deg, #818cf8, #f472b6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                to store-ready slide.
+              </span>
+            </h2>
+            <p className="mt-4 max-w-md text-base text-black/45">
+              Drag the handle to see exactly what ScreenCraft transforms a plain screenshot into.
+            </p>
+          </div>
+          <BeforeAfterSlider />
+        </div>
+      </section>
 
       {/* Bento Features */}
       <section className="py-24" id="features">
